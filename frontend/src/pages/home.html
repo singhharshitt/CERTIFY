@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiFry</title>
+    <link href="/frontend/src/style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    .inter-normal {
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 320;
+        font-style: normal;
+    }
+
+    .inter-bold {
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .inter-extrabold {
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 800;
+        font-style: normal;
+    }
+
+    .space-grotesk-normal {
+        font-family: "Space Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    .space-grotesk-bold {
+        font-family: "Space Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    /* Space Grotesk only supports up to 700 */
+    .space-grotesk-extrabold {
+        font-family: "Space Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .plus-jakarta-sans-normal {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    .plus-jakarta-sans-bold {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .plus-jakarta-sans-extrabold {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 800;
+        font-style: normal;
+    }
+
+    .funnel-display-normal {
+        font-family: "Funnel Display", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    .funnel-display-bold {
+        font-family: "Funnel Display", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .funnel-display-extrabold {
+        font-family: "Funnel Display", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 800;
+        font-style: normal;
+    }
+
+    .bgi {
+        background-image: url(/frontend/src/assets/bg1.png);
+    }
+
+    .wave {
+        position: absolute;
+        width: 100%;
+        max-width: 540px;
+        height: 100%;
+        max-height: 700px;
+        opacity: 0.35;
+        left: 0;
+        top: 0;
+        margin-left: -50%;
+        margin-top: -70%;
+        background: linear-gradient(744deg, #0B2447, #19376D 60%, #576CBC, #A5D7E8);
+        border-radius: 40%;
+        animation: wave 55s infinite linear;
+    }
+
+    .wave:nth-child(2) {
+        top: 210px;
+        animation-duration: 50s;
+    }
+
+    .wave:nth-child(3) {
+        top: 210px;
+        animation-duration: 45s;
+    }
+
+    @keyframes wave {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Card Animation Styles */
+    .card {
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+    }
+
+    .active-card {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg);
+        z-index: 10;
+    }
+
+    .inactive-card {
+        opacity: 0;
+        transform: translateX(100%) rotateY(-15deg);
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .card.sliding-left {
+        transform: translateX(-100%) rotateY(15deg);
+    }
+
+    .card.sliding-right {
+        transform: translateX(100%) rotateY(-15deg);
+    }
+
+    /* Arrow Button Styles */
+    .card button {
+        transition: all 0.3s ease;
+    }
+
+    .card button:hover {
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .card button:active {
+        transform: translateY(-50%) scale(0.95);
+    }
+
+    /* Certificate Recommendation Animation Styles */
+    .certificate-recommendation-card {
+        transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    .certificate-recommendation-card.opacity-100 {
+        opacity: 1;
+    }
+
+    .certificate-recommendation-card.scale-100 {
+        transform: scale(1);
+    }
+
+    /* Certificate Page Navigation Styles */
+    .certificate-page {
+        position: absolute;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .certificate-page.active-page {
+        opacity: 1;
+        transform: translateX(0);
+        position: relative;
+    }
+
+    .certificate-page.sliding-left {
+        transform: translateX(-100%);
+    }
+
+    .certificate-page.sliding-right {
+        transform: translateX(100%);
+    }
+
+    /* Certificate Recommendations Section */
+    #certificateRecommendations {
+        transition: all 0.5s ease-in-out;
+    }
+
+    #certificateRecommendations.hidden {
+        display: none;
+    }
+</style>
+
+<body class="bg-[#F9F8F8] overflow-x-fixed">
+    <div
+        class="min-h-screen bg-[url('../src/assets/bg1.png')] bg-cover bg-center overflow-x-hidden overflow-y-auto hero relative text-[#2C2C54]">
+
+        <nav class="w-full">
+            <div
+                class="flex items-center justify-between px-4 py-3 sm:px-6 md:gap-7 md:py-5 max-w-screen-xl mx-auto mt-5">
+
+                <!-- LOGO -->
+                <div class="shrink-0">
+                    <h2 class="text-xl md:text-3xl lg:text-4xl funnel-display-bold">
+                        CERTI<span class="text-red-500 space-grotesk-bold">FRY</span>
+                    </h2>
+                </div>
+
+                <!-- HR (always visible, flex-grow for alignment) -->
+                <hr
+                    class="flex-grow mx-2 sm:mx-4 border rounded-lg opacity-50 w-16 sm:w-20 md:w-40 lg:w-56 xl:w-[48rem] md:mt-[10px] lg:mt-[21px] xl:mt-[20px]">
+
+                <!-- ICONS -->
+                <div class="flex items-center space-x-3 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px"
+                        fill="#000000" class="w-7 h-7 md:w-10 md:h-10 lg:w-14 lg:h-14 cursor-pointer" onclick="">
+                        <path
+                            d="M450-810v-110h60v110h-60Zm0 770v-110h60v110h-60Zm360-410v-60h110v60H810Zm-770 0v-60h110v60H40Zm702-250-43-43 66-66 43 43-66 66ZM195-151l-43-43 66-66 43 43-66 66Zm570 0-66-66 43-43 66 66-43 43ZM218-700l-66-66 43-43 66 66-43 43Zm261.82 445Q386-255 320.5-320.68 255-386.35 255-480.18q0-93.82 65.68-159.32 65.67-65.5 159.5-65.5 93.82 0 159.32 65.68 65.5 65.5 65.5 159.5 0 93.82-65.68 159.32-65.67 65.5-159.5 65.5Zm.11-60Q549-315 597-362.93q48-47.94 48-117Q645-549 597.07-597q-47.94-48-117-48Q411-645 363-597.07q-48 47.94-48 117Q315-411 362.93-363q47.94 48 117 48Zm.07-165Z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px"
+                        fill="#000000" class="w-7 h-7 md:w-10 md:h-10 hidden">
+                        <path
+                            d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z" />
+                    </svg>
+                </div>
+            </div>
+        </nav>
+
+
+        <!--HERO SECTION-->
+        <section>
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mt-10 md:mt-20 px-4 sm:px-6 max-w-screen-xl mx-auto hero-grid">
+                <div
+                    class="w-full md:w-11/12 lg:w-4/5 p-4 md:p-10 mx-auto md:mx-3 lg:mx-[4.75rem] text-center md:text-left hero-text max-w-full">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Learn,</h1>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Certify,</h1>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Elevate.</h1>
+                    <h2 class="text-sm sm:text-base lg:text-lg xl:text-lg my-2 funnel-display-bold max-w-2xl mx-auto md:mx-0">
+                        CertiFry your career with
+                        the right certifications...</h2>
+                </div>
+                <div class="p-4 md:p-9 my-10 md:my-20 md:mr-5 mx-auto text-center md:text-left hero-description">
+                    <p class="inter-normal ml-0 md:ml-10 text-base sm:text-lg lg:text-2xl xl:text-2xl mb-8 md:mb-12">
+                        From classroom to career, get personalized certification paths that match your course and future
+                        industry trends. Smarter choices, faster growth, and a future-proof career in your hands.
+                    </p>
+                    <button
+                        class="p-4 md:p-5 mx-auto md:mx-0 md:ml-0 lg:ml-56 border-2 border-black rounded-full shadow-xl transition-transform duration-300 hover:scale-110 cursor-pointer w-24 h-24 md:w-28 md:h-28 mb-1.5 hero-button"
+                        type="button">
+                        <span class="flex content-center justify-center duration-300 hover:scale-125 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="44px"
+                                fill="#000000" class="w-6 h-6 md:w-8 md:h-8">
+                                <path
+                                    d="M206.67-160 160-206.67l486.67-486.66h-284V-760H760v397.33h-66.67v-284L206.67-160Z" />
+                            </svg>
+                        </span>
+                        <span class="funnel-display-extrabold text-[8px] md:text-[10px]">GET STARTED</span>
+                    </button>
+                </div>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#F9F8F8]"></div>
+        </section>
+        <div class="flex justify-center items-center animate-bounce">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-black" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7m14 4l-7 7-7-7" />
+            </svg>
+        </div>
+    </div>
+    <!---->
+    <section class="h-screen ">
+        <div class="flex justify-center items-center w-full my-8 sm:my-12 md:my-20 title-section px-4">
+            <h2 class="plus-jakarta-sans-bold text-2xl sm:text-3xl md:text-4xl lg:text-6xl mt-5 text-[#2C2C54] text-center"><span
+                    class="p-1 sm:p-2">Your </span><span class="border-b-4 p-1 sm:p-2">Journey Starts</span><span class="p-1 sm:p-2">Here
+                    !</span> </h2>
+        </div>
+        <div class="mx-4 my-8 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-40 funnel-display-normal form-container">
+            <form id="certificationForm"
+                class="max-w-4xl mx-auto bg-[#F9F8F8] border-4 border-[#0B2447] shadow-[7px_7px_0px_0px_#0B2447] rounded-xl p-6 md:p-10 transition-all duration-500 hover:shadow-none">
+
+                <!-- Degree -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-6">
+                    <label for="courseName"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Degree:
+                    </label>
+                    <select id="courseName" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500" required>
+                        <option value="">Select a Degree</option>
+                        <option value="btech">B.Tech/B.E</option>
+                        <option value="mba">MBA</option>
+                        <option value="bca">BCA</option>
+                        <option value="bcom">B.Com</option>
+                        <option value="bba">BBA</option>
+                        <option value="mtech">M.Tech/M.E</option>
+                        <option value="mca">MCA</option>
+                        <option value="mcom">M.Com</option>
+                        <option value="llb">LLB</option>
+                    </select>
+                </div>
+
+                <!-- Branch -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-6">
+                    <label for="branchName"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Branch:
+                    </label>
+                    <select id="branchName" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500" required>
+                        <option value="">Select a Branch</option>
+                    </select>
+                </div>
+
+                <!-- Specialization -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-6">
+                    <label for="specialization"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Specialization (OPTIONAL):
+                    </label>
+                    <select id="specialization" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500">
+                        <option value="">Select Specialization</option>
+                    </select>
+                </div>
+
+                <!-- Career Goal -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-6">
+                    <label for="careerGoal"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Career Goal / Interest:
+                    </label>
+                    <select id="careerGoal" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500">
+                        <option value="">Select Goal</option>
+                        <option value="job">Job-ready</option>
+                        <option value="higher">Higher Studies</option>
+                        <option value="freelance">Freelancing</option>
+                        <option value="research">Research</option>
+                    </select>
+                </div>
+
+                <!-- Skill Level -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-6">
+                    <label for="skillLevel"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Skill Level (Experience):
+                    </label>
+                    <select id="skillLevel" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500">
+                        <option value="">Select Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <!-- Certification Type -->
+                <div class="flex flex-col md:flex-row items-start md:items-center mb-8">
+                    <label for="certType"
+                        class="w-full md:w-1/4 text-left md:text-right pr-0 md:pr-4 mb-2 md:mb-0 font-semibold text-[#0B2447]">
+                        Preferred Certification:
+                    </label>
+                    <select id="certType" class="w-full md:w-3/4 max-w-lg border-x-2 border-[#0B2447] bg-transparent p-3 rounded-none 
+           shadow-[4px_4px_0px_0px_#0B2447] focus:shadow-none focus:outline-none transition-all duration-500">
+                        <option value="">Select Type</option>
+                        <option value="free">Free</option>
+                        <option value="paid">Paid</option>
+                        <option value="short">Short-term</option>
+                        <option value="long">Long-term</option>
+                        <option value="industry">Industry-standard</option>
+                    </select>
+                </div>
+
+
+                <!-- Submit Button -->
+                <div class="flex justify-center md:justify-start md:pl-[25%]">
+                    <button type="submit"
+                        class="w-full md:w-auto bg-[#0B2447] text-white px-6 py-3 rounded-lg border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] hover:shadow-none transition-all duration-300">
+                        Find Certifications
+                    </button>
+                </div>
+
+            </form>
+
+
+    </section>
+
+    <!-- Certificate Recommendations Section (Hidden by default) -->
+    <section id="certificateRecommendations" class="hidden relative min-h-screen bg-[#F9F8F8] overflow-x-hidden overflow-y-auto text-[#2C2C54]">
+        <div class="absolute inset-x-0 top-0 h-30 bg-gradient-to-t from-transparent to-[#F9F8F8]"></div>
+        
+        <div class="pt-16 sm:pt-20 md:pt-28 px-4">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-8 plus-jakarta-sans-bold">
+                <span class="pb-[3px]">CERTIFICATE</span><span class="border-b-4"> RECOMMENDATIONS</span>
+            </h2>
+            
+            <!-- Navigation Arrows -->
+            <div class="flex justify-between items-center max-w-7xl mx-auto mb-8">
+                <button id="prevRecommendations" class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                
+                <div class="text-center">
+                    <span id="currentPage" class="text-lg font-semibold text-[#0B2447]">1</span>
+                    <span class="text-gray-500"> / </span>
+                    <span id="totalPages" class="text-lg font-semibold text-[#0B2447]">1</span>
+                </div>
+                
+                <button id="nextRecommendations" class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Certificate Grid Container -->
+            <div class="max-w-7xl mx-auto px-4">
+                <div id="certificateGridContainer" class="relative overflow-hidden">
+                    <!-- Page 1 -->
+                    <div class="certificate-page active-page transition-all duration-500 ease-in-out">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <!-- Certificate Card 1 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">AWS Solutions Architect</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Master cloud architecture with AWS. Learn to design scalable, secure applications using AWS services and best practices for enterprise solutions.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.8</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 2 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 100ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Google Cloud Professional</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Become a Google Cloud expert. Learn to deploy, monitor, and maintain applications on Google Cloud Platform with industry best practices.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.6</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Intermediate</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 3 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 200ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Microsoft Azure Developer</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Develop cloud-native applications on Azure. Master Azure services for building scalable and secure applications with modern development practices.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.7</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 4 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 300ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Kubernetes Administrator</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Master container orchestration with Kubernetes. Learn to deploy, manage, and scale containerized applications in production environments.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.5</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full">Beginner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Page 2 -->
+                    <div class="certificate-page transition-all duration-500 ease-in-out">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <!-- Certificate Card 5 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">DevOps Engineer</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Master CI/CD pipelines, infrastructure as code, and automation practices. Learn to streamline development and operations workflows.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.9</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Special</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 6 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 100ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Security Specialist</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Enhance your security knowledge. Learn cloud security, compliance, and threat protection strategies for modern applications.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.7</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Hot</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 7 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 200ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Data Engineer</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Build data pipelines and analytics solutions. Master big data technologies and cloud data services for modern data architecture.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.6</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Trending</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Certificate Card 8 -->
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 300ms;">
+                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Machine Learning Engineer</h3>
+                                    <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
+                                        Design and deploy machine learning models. Learn ML pipelines, model optimization, and production deployment strategies.
+                                    </p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ml-2 text-sm font-semibold text-gray-700">4.8</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full">Advanced</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Recommendations Section -->
+            <div class="mt-16 max-w-7xl mx-auto px-4">
+                <h3 class="text-2xl md:text-3xl font-bold text-[#0B2447] text-center mb-8 funnel-display-bold">
+                    More Recommendations
+                </h3>
+                
+                <div id="moreRecommendationsContent">
+                    <!-- Dynamic content will be populated based on user's selection -->
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 h-30 bg-gradient-to-b from-transparent to-[#F9F8F8]"></div>
+    </section>
+
+    <section
+        class="relative min-h-screen bg-[url('../src/assets/bg1.png')] bg-cover bg-center overflow-x-hidden overflow-y-auto text-[#2C2C54]">
+        <div class="absolute inset-x-0 top-0 h-30 bg-gradient-to-t from-transparent to-[#F9F8F8]"></div>
+        <div class="mt-16 sm:mt-20 md:mt-28 px-4">
+            <h1 class="flex justify-center items-center w-full plus-jakarta-sans-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center"><span
+                    class="pb-[3px]">AB</span><span class="border-b-4 ">OUT US</span></h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <!-- Left Text Section -->
+            <div class="px-4 lg:px-8 py-6 lg:py-8 inter-normal space-y-6">
+                <p class="leading-relaxed text-justify">
+                    At CertiFry, we know how overwhelming it can be to choose the right certification in today's crowded
+                    digital world. With thousands of online courses available, learners often struggle to figure out
+                    which certifications truly add value to their career. That's where we step in.
+                </p>
+
+                <p class="leading-relaxed text-justify">
+                    We're not just another learning platform-we're your personal certification guide. Our mission is
+                    simple: to help you discover the perfect certification from the most trusted websites and
+                    institutions worldwide, tailored to your career goals and interests.
+                    By analyzing course credibility, industry recognition, and learner outcomes, we ensure that every
+                    recommendation we make has the power to boost your skills, confidence, and career opportunities.
+                </p>
+
+                <p class="leading-relaxed text-justify">
+                    Whether you're a student aiming to future-proof your career, a working professional looking to
+                    upskill, or someone exploring a completely new field, CertiFry helps you find the certification that
+                    truly matters, so you can learn smarter, not harder.
+                    Because at the end of the day, it's not just about learning; it's about getting the right
+                    certifications that move you forward.
+                </p>
+            </div>
+
+            <!-- Right Image Section -->
+            <div class="px-4 lg:px-8 py-6 lg:py-8 flex justify-center lg:justify-start">
+                <div class="relative w-full max-w-lg lg:max-w-lg">
+                    <!-- How it Works Card -->
+                    <div id="howItWorksCard" class="relative border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none overflow-hidden w-full card active-card">
+                        <!-- Animated Gradient Background -->
+                        <div class="wave absolute"></div>
+                        <div class="wave absolute"></div>
+                        <div class="wave absolute"></div>
+
+                        <!-- Card Content -->
+                        <h2 class="text-3xl lg:text-5xl w-full flex justify-center mt-6 lg:mt-10 funnel-display-bold relative z-10">How Works?
+                        </h2>
+                       
+                        <div class="flex justify-center items-center relative z-10 mt-8 lg:mt-15">
+                            <img src="../assets/howflow2.png" alt="How CertiFry Works" class="w-full h-auto max-w-xs lg:max-w-none">
+                        </div>
+                         <div class="flex flex-wrap justify-center gap-2 lg:gap-3 funnel-display-extrabold mb-6 lg:mb-8 mt-4">
+                            <h3 class="text-xs lg:text-[14px] w-[100px] ml-10">Choose Your Goal</h3>
+                            <h3 class="text-xs lg:text-[14px] w-[100px] ">Get Personalized Suggestions</h3>
+                            <h3 class="text-xs lg:text-[14px] w-[100px]">Compare & Select</h3>
+                            <h3 class="text-xs lg:text-[14px] w-[100px] pr-8">Start Learning</h3>
+                        </div>
+
+                        <!-- Right Arrow -->
+                        <button id="nextCardBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Future Scope Card -->
+                    <div id="futureScopeCard" class="absolute inset-0 border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none overflow-hidden w-full card inactive-card">
+                        <!-- Animated Gradient Background -->
+                        <div class="wave absolute"></div>
+                        <div class="wave absolute"></div>
+                        <div class="wave absolute"></div>
+
+                        <!-- Card Content -->
+                        <h2 class="text-3xl lg:text-5xl w-full flex justify-center mt-6 lg:mt-10 funnel-display-bold relative z-10 text-center">
+                            <span class="block">Future</span>
+                            <span class="block">Scope</span>
+                        </h2>
+                       
+                        <div class="flex justify-center items-center relative z-10 mt-8 lg:mt-15">
+                            <img src="../assets/placeholder-future-scope.png" alt="Future Scope" class="w-full h-auto max-w-xs lg:max-w-none opacity-50">
+                        </div>
+
+                        <!-- Left Arrow -->
+                        <button id="prevCardBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-x-0 bottom-0 h-30 bg-gradient-to-b from-transparent to-[#F9F8F8]"></div>
+    </section>
+
+    <footer class="bg-[#F9F8F8] py-8 lg:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 px-4 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="flex gap-4 lg:gap-5 mb-6 lg:mb-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                        <path
+                            d="M237.9 461.4C237.9 463.4 235.6 465 232.7 465C229.4 465.3 227.1 463.7 227.1 461.4C227.1 459.4 229.4 457.8 232.3 457.8C235.3 457.5 237.9 459.1 237.9 461.4zM206.8 456.9C206.1 458.9 208.1 461.2 211.1 461.8C213.7 462.8 216.7 461.8 217.3 459.8C217.9 457.8 216 455.5 213 454.6C210.4 453.9 207.5 454.9 206.8 456.9zM251 455.2C248.1 455.9 246.1 457.8 246.4 460.1C246.7 462.1 249.3 463.4 252.3 462.7C255.2 462 257.2 460.1 256.9 458.1C256.6 456.2 253.9 454.9 251 455.2zM316.8 72C178.1 72 72 177.3 72 316C72 426.9 141.8 521.8 241.5 555.2C254.3 557.5 258.8 549.6 258.8 543.1C258.8 536.9 258.5 502.7 258.5 481.7C258.5 481.7 188.5 496.7 173.8 451.9C173.8 451.9 162.4 422.8 146 415.3C146 415.3 123.1 399.6 147.6 399.9C147.6 399.9 172.5 401.9 186.2 425.7C208.1 464.3 244.8 453.2 259.1 446.6C261.4 430.6 267.9 419.5 275.1 412.9C219.2 406.7 162.8 398.6 162.8 302.4C162.8 274.9 170.4 261.1 186.4 243.5C183.8 237 175.3 210.2 189 175.6C209.9 169.1 258 202.6 258 202.6C278 197 299.5 194.1 320.8 194.1C342.1 194.1 363.6 197 383.6 202.6C383.6 202.6 431.7 169 452.6 175.6C466.3 210.3 457.8 237 455.2 243.5C471.2 261.2 481 275 481 302.4C481 398.9 422.1 406.6 366.2 412.9C375.4 420.8 383.2 435.8 383.2 459.3C383.2 493 382.9 534.7 382.9 542.9C382.9 549.4 387.5 557.3 400.2 555C500.2 521.8 568 426.9 568 316C568 177.3 455.5 72 316.8 72zM169.2 416.9C167.9 417.9 168.2 420.2 169.9 422.1C171.5 423.7 173.8 424.4 175.1 423.1C176.4 422.1 176.1 419.8 174.4 417.9C172.8 416.3 170.5 415.6 169.2 416.9zM158.4 408.8C157.7 410.1 158.7 411.7 160.7 412.7C162.3 413.7 164.3 413.4 165 412C165.7 410.7 164.7 409.1 162.7 408.1C160.7 407.5 159.1 407.8 158.4 408.8zM190.8 444.4C189.2 445.7 189.8 448.7 192.1 450.6C194.4 452.9 197.3 453.2 198.6 451.6C199.9 450.3 199.3 447.3 197.3 445.4C195.1 443.1 192.1 442.8 190.8 444.4zM179.4 429.7C177.8 430.7 177.8 433.3 179.4 435.6C181 437.9 183.7 438.9 185 437.9C186.6 436.6 186.6 434 185 431.7C183.6 429.4 181 428.4 179.4 429.7z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                        <path
+                            d="M453.2 112L523.8 112L369.6 288.2L551 528L409 528L297.7 382.6L170.5 528L99.8 528L264.7 339.5L90.8 112L236.4 112L336.9 244.9L453.2 112zM428.4 485.8L467.5 485.8L215.1 152L173.1 152L428.4 485.8z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                        <path
+                            d="M512 96L127.9 96C110.3 96 96 110.5 96 128.3L96 511.7C96 529.5 110.3 544 127.9 544L512 544C529.6 544 544 529.5 544 511.7L544 128.3C544 110.5 529.6 96 512 96zM231.4 480L165 480L165 266.2L231.5 266.2L231.5 480L231.4 480zM198.2 160C219.5 160 236.7 177.2 236.7 198.5C236.7 219.8 219.5 237 198.2 237C176.9 237 159.7 219.8 159.7 198.5C159.7 177.2 176.9 160 198.2 160zM480.3 480L413.9 480L413.9 376C413.9 351.2 413.4 319.3 379.4 319.3C344.8 319.3 339.5 346.3 339.5 374.2L339.5 480L273.1 480L273.1 266.2L336.8 266.2L336.8 295.4L337.7 295.4C346.6 278.6 368.3 260.9 400.6 260.9C467.8 260.9 480.3 305.2 480.3 362.8L480.3 480z" />
+                    </svg>
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl lg:text-6xl funnel-display-extrabold"> CERTI<span
+                            class="text-red-500 space-grotesk-extrabold">FRY</span></h2>
+                </div>
+
+            </div>
+            <div class="funnel-display-normal flex flex-col items-center md:items-end">
+                <div class="w-full max-w-md">
+                    <form class="flex flex-col sm:flex-row gap-4 lg:gap-8 mb-6">
+                        <input type="email" class="flex-1 border-2 border-gray-400 rounded-xl p-3 lg:p-4 pl-2.5"
+                            placeholder="Enter Your Mail">
+                        <button type="submit" class="rounded-full bg-black text-[#F9F8F8] px-6 py-3 lg:p-4 text-sm whitespace-nowrap">SUBSCRIBE
+                            ME</button>
+                    </form>
+                    <div class="flex flex-wrap justify-center md:justify-end gap-4 lg:gap-8">
+                        <a href="#" class="text-center">
+                            <h3 class="text-sm lg:text-[15px]">Rate & Review</h3>
+                        </a>
+                        <a href="#" class="text-center">
+                            <h3 class="text-sm lg:text-[15px]">About us</h3>
+                        </a>
+                        <a href="#" class="text-center">
+                            <h3 class="text-sm lg:text-[15px]">How it Works?</h3>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script type="module" src="../main.js"></script>
+    <script>
+        const branch = {
+            "btech": [
+                "CSE",
+                "IT",
+                "ECE",
+                "EE",
+                "ME",
+                "Civil",
+                "Chemical",
+                "Aerospace",
+                "Biotech",
+                "AI & DS",
+                "Cybersecurity Engg.",
+                "Robotics & Automation",
+                "Mining/Petroleum/Agricultural"
+            ],
+            "bcom": [
+                "General",
+                "Honours",
+                "Accounting & Finance",
+                "Banking & Insurance",
+                "Corporate/Business Law",
+                "Taxation",
+                "Economics",
+                "Marketing Management",
+                "International Business",
+                "E-Commerce"
+            ],
+            "bca": [
+                "General",
+                "AI & ML",
+                "Data Science",
+                "Cloud & Cybersecurity",
+                "Web/Mobile Development",
+                "Blockchain",
+                "Gaming & Multimedia",
+                "Digital Marketing & E-Commerce"
+            ],
+            "bba": [
+                "General",
+                "Finance",
+                "Marketing",
+                "HRM",
+                "International Business",
+                "Entrepreneurship",
+                "Hospitality/Hotel Management",
+                "IT",
+                "Operations & SCM",
+                "Digital Marketing",
+                "Healthcare & Hospital Mgmt."
+            ],
+            "llb": [
+                "General",
+                "Corporate/Business Law",
+                "Criminal Law",
+                "Constitutional & Admin Law",
+                "Intellectual Property Law",
+                "Cyber/IT Law",
+                "Labour & Employment Law",
+                "International/Human Rights Law",
+                "Environmental Law",
+                "Taxation Law"
+            ],
+            "mca": [
+                "General",
+                "AI & ML",
+                "Data Science & Big Data",
+                "Cloud Computing",
+                "Cybersecurity & Ethical Hacking",
+                "Software Development / Full-Stack",
+                "Blockchain",
+                "IoT"
+            ],
+            "mtech": [
+                "CSE/IT/AI/Data Science",
+                "Mechanical",
+                "Civil",
+                "Electrical",
+                "Electronics",
+                "Robotics/Mechatronics",
+                "VLSI Design",
+                "Biotech/Nanotech",
+                "Aerospace/Structural"
+            ],
+            "mcom": [
+                "General",
+                "Accounting & Finance",
+                "Banking & Insurance",
+                "Taxation",
+                "Business Analytics",
+                "International Business",
+                "E-Commerce & Digital Business"
+            ],
+            "mba": [
+                "Finance",
+                "Marketing",
+                "HRM",
+                "Operations & SCM",
+                "International Business",
+                "IT Management",
+                "Business Analytics",
+                "Healthcare Mgmt.",
+                "Agri-Business Mgmt.",
+                "Entrepreneurship",
+                "Digital Marketing",
+                "Hospitality & Tourism",
+                "Media & Communication"
+            ]
+        };
+
+        const specializationData = {
+            // B.Tech
+            "CSE": ["AI/ML", "Cloud Computing", "Cybersecurity", "Data Science", "Blockchain", "IoT"],
+            "IT": ["Cybersecurity", "Cloud Computing", "Data Analytics", "Networking", "Software Engg."],
+            "ECE": ["Embedded Systems", "VLSI", "Signal Processing", "Communication Systems", "IoT Devices"],
+            "EE": ["Power Systems", "Renewable Energy", "Electrical Machines", "Control Systems"],
+            "ME": ["Thermal Engg.", "Automobile Engg.", "Robotics", "Manufacturing", "Mechatronics"],
+            "Civil": ["Structural Engg.", "Environmental Engg.", "Transportation Engg.", "Construction Mgmt."],
+            "Chemical": ["Process Engg.", "Petrochemical Engg.", "Biochemical Engg."],
+            "Aerospace": ["Aerodynamics", "Avionics", "Propulsion", "Space Technology"],
+            "Biotech": ["Genetic Engg.", "Pharma Biotechnology", "Bioinformatics"],
+            "AI & DS": ["AI", "ML", "Deep Learning", "Big Data"],
+            "Cybersecurity Engg.": ["Ethical Hacking", "Network Security", "Cloud Security"],
+            "Robotics & Automation": ["Industrial Automation", "AI Robotics", "Control Systems"],
+            "Mining/Petroleum/Agricultural": null,
+
+            // B.Com
+            "General": null,
+            "Honours": null,
+            "Accounting & Finance": null,
+            "Banking & Insurance": null,
+            "Corporate/Business Law": null,
+            "Taxation": null,
+            "Economics": null,
+            "Marketing Management": null,
+            "International Business": null,
+            "E-Commerce": null,
+
+            // BCA
+            "General": null,
+            "AI & ML": null,
+            "Data Science": null,
+            "Cloud & Cybersecurity": null,
+            "Web/Mobile Development": null,
+            "Blockchain": null,
+            "Gaming & Multimedia": null,
+            "Digital Marketing & E-Commerce": null,
+
+            // BBA
+            "Finance": null,
+            "Marketing": null,
+            "HRM": null,
+            "International Business": null,
+            "Entrepreneurship": null,
+            "Hospitality/Hotel Management": null,
+            "IT": null,
+            "Operations & SCM": null,
+            "Digital Marketing": null,
+            "Healthcare & Hospital Mgmt.": null,
+            "General": null,
+
+            // LLB
+            "LLB": null,
+            "Corporate/Business Law": null,
+            "Criminal Law": null,
+            "Constitutional & Admin Law": null,
+            "Intellectual Property Law": null,
+            "Cyber/IT Law": null,
+            "Labour & Employment Law": null,
+            "International/Human Rights Law": null,
+            "Environmental Law": null,
+            "Taxation Law": null,
+
+            // MCA
+            "MCA General": null,
+            "AI & ML (MCA)": null,
+            "Data Science & Big Data": null,
+            "Cloud Computing": null,
+            "Cybersecurity & Ethical Hacking": null,
+            "Software Development / Full-Stack": null,
+            "Blockchain (MCA)": null,
+            "IoT": null,
+
+            // M.Tech
+            "CSE/IT/AI/Data Science": ["AI/ML", "Cybersecurity", "Cloud Computing", "Data Analytics", "IoT"],
+            "Mechanical": ["Design Engg.", "Thermal Engg.", "Manufacturing Engg."],
+            "Civil": ["Structural Engg.", "Geotechnical Engg.", "Transportation Engg."],
+            "Electrical": ["Power Systems", "Control & Instrumentation", "Renewable Energy"],
+            "Electronics": ["VLSI Design", "Embedded Systems", "Signal Processing", "Microwave Engg."],
+            "Robotics/Mechatronics": null,
+            "VLSI Design": null,
+            "Biotech/Nanotech": null,
+            "Aerospace/Structural": null,
+
+            // M.Com
+            "M.Com General": null,
+            "Accounting & Finance (M.Com)": null,
+            "Banking & Insurance (M.Com)": null,
+            "Taxation (M.Com)": null,
+            "Business Analytics": null,
+            "International Business (M.Com)": null,
+            "E-Commerce & Digital Business": null,
+
+            // MBA
+            "Finance": ["Corporate Finance", "Investment Banking", "Risk Mgmt."],
+            "Marketing": ["Digital Marketing", "Brand Mgmt.", "Market Research"],
+            "HRM": ["Talent Mgmt.", "Org Behavior", "Industrial Relations"],
+            "Operations & SCM": ["Logistics Mgmt.", "Quality Mgmt.", "Production Planning"],
+            "International Business": ["Export-Import Mgmt.", "Global Supply Chain", "Trade Finance"],
+            "IT Management": ["IT Strategy", "Cloud Computing", "Business Analytics"],
+            "Business Analytics": ["Big Data", "Predictive Analytics", "AI in Business"],
+            "Healthcare Mgmt.": ["Hospital Operations", "Pharma Mgmt."],
+            "Agri-Business Mgmt.": null,
+            "Entrepreneurship": null,
+            "Digital Marketing": null,
+            "Hospitality & Tourism": null,
+            "Media & Communication": null
+        };
+
+        // DOM elements
+        const courseSelect = document.getElementById("courseName");
+        const branchSelect = document.getElementById("branchName");
+        const specializationSelect = document.getElementById("specialization");
+        const certificationForm = document.getElementById("certificationForm");
+
+        // Update branch options when course changes
+        courseSelect.addEventListener("change", function () {
+            const selectedCourse = this.value;
+
+            // Clear and update branch options
+            branchSelect.innerHTML = "<option value=''>Select a Branch</option>";
+
+            if (branch[selectedCourse]) {
+                branch[selectedCourse].forEach(branchName => {
+                    const option = document.createElement("option");
+                    option.value = branchName;
+                    option.textContent = branchName;
+                    branchSelect.appendChild(option);
+                });
+            }
+
+            // Clear specialization when course changes
+            specializationSelect.innerHTML = "<option value=''>Select Specialization</option>";
+        });
+
+        // Update specialization options when branch changes
+        branchSelect.addEventListener("change", function () {
+            const selectedBranch = this.value;
+
+            // Clear and update specialization options
+            specializationSelect.innerHTML = "<option value=''>Select Specialization</option>";
+
+            if (specializationData[selectedBranch]) {
+                specializationData[selectedBranch].forEach(spec => {
+                    const option = document.createElement("option");
+                    option.value = spec;
+                    option.textContent = spec;
+                    specializationSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Form submission handler
+        certificationForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Basic validation
+            if (!courseSelect.value || !branchSelect.value) {
+                alert("Please select at least a Degree and Branch");
+                return;
+            }
+
+            // Show certificate recommendations section
+            const certificateRecommendations = document.getElementById("certificateRecommendations");
+            certificateRecommendations.classList.remove("hidden");
+            
+            // Animate certificate cards with staggered delay
+            setTimeout(() => {
+                const certificateCards = document.querySelectorAll('.certificate-recommendation-card');
+                
+                certificateCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.remove('opacity-0', 'scale-95');
+                        card.classList.add('opacity-100', 'scale-100');
+                    }, index * 100);
+                });
+            }, 100);
+
+            // Populate more recommendations based on user selection
+            populateMoreRecommendations(courseSelect.value, branchSelect.value);
+
+            // Scroll to certificate recommendations
+            setTimeout(() => {
+                certificateRecommendations.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 300);
+
+            // In a real application, you would process the form data here
+            alert("Form submitted! In a real application, this would process your certification recommendations.");
+
+            // You could redirect to results page or show results in a modal
+            // window.location.href = "/results.html";
+        });
+
+        // Certificate navigation functionality
+        let currentPageIndex = 0;
+        const totalPages = 2;
+        const prevBtn = document.getElementById("prevRecommendations");
+        const nextBtn = document.getElementById("nextRecommendations");
+        const currentPageSpan = document.getElementById("currentPage");
+        const totalPagesSpan = document.getElementById("totalPages");
+
+        // Initialize page counter
+        totalPagesSpan.textContent = totalPages;
+
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.certificate-page');
+            const currentPage = pages[currentPageIndex];
+            const targetPage = pages[pageIndex];
+
+            if (pageIndex > currentPageIndex) {
+                // Moving forward
+                currentPage.classList.add('sliding-left');
+                targetPage.classList.remove('sliding-right');
+                
+                setTimeout(() => {
+                    currentPage.classList.remove('active-page', 'sliding-left');
+                    targetPage.classList.add('active-page');
+                }, 250);
+            } else {
+                // Moving backward
+                currentPage.classList.add('sliding-right');
+                targetPage.classList.remove('sliding-left');
+                
+                setTimeout(() => {
+                    currentPage.classList.remove('active-page', 'sliding-right');
+                    targetPage.classList.add('active-page');
+                }, 250);
+            }
+
+            currentPageIndex = pageIndex;
+            currentPageSpan.textContent = pageIndex + 1;
+            
+            // Update button states
+            prevBtn.disabled = pageIndex === 0;
+            nextBtn.disabled = pageIndex === totalPages - 1;
+            
+            if (pageIndex === 0) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            if (pageIndex === totalPages - 1) {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Event listeners for navigation
+        prevBtn.addEventListener("click", function() {
+            if (currentPageIndex > 0) {
+                showPage(currentPageIndex - 1);
+            }
+        });
+
+        nextBtn.addEventListener("click", function() {
+            if (currentPageIndex < totalPages - 1) {
+                showPage(currentPageIndex + 1);
+            }
+        });
+
+        // Function to populate more recommendations based on user selection
+        function populateMoreRecommendations(course, branch) {
+            const moreRecommendationsContent = document.getElementById("moreRecommendationsContent");
+            
+            // Sample recommendations based on course/branch
+            const recommendations = {
+                "btech": {
+                    "CSE": [
+                        { name: "Python Programming", rating: 4.7, level: "Beginner", description: "Master Python fundamentals and advanced concepts for software development." },
+                        { name: "Java Development", rating: 4.6, level: "Intermediate", description: "Learn Java programming for enterprise applications and Android development." },
+                        { name: "Web Development", rating: 4.8, level: "Intermediate", description: "Build modern web applications with HTML, CSS, JavaScript, and frameworks." }
+                    ],
+                    "IT": [
+                        { name: "Cybersecurity Fundamentals", rating: 4.9, level: "Beginner", description: "Learn the basics of cybersecurity and information protection." },
+                        { name: "Network Administration", rating: 4.5, level: "Intermediate", description: "Master network configuration, management, and troubleshooting." }
+                    ]
+                },
+                "mba": {
+                    "Finance": [
+                        { name: "Financial Analysis", rating: 4.7, level: "Intermediate", description: "Learn financial modeling, analysis, and investment strategies." },
+                        { name: "Risk Management", rating: 4.6, level: "Advanced", description: "Master risk assessment and mitigation in financial markets." }
+                    ],
+                    "Marketing": [
+                        { name: "Digital Marketing", rating: 4.8, level: "Beginner", description: "Master online marketing strategies and social media campaigns." },
+                        { name: "Brand Management", rating: 4.5, level: "Intermediate", description: "Learn brand strategy, positioning, and customer engagement." }
+                    ]
+                }
+            };
+
+            let recommendationsHTML = '';
+            
+            if (recommendations[course] && recommendations[course][branch]) {
+                const branchRecommendations = recommendations[course][branch];
+                recommendationsHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${branchRecommendations.map(rec => `
+                            <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300">
+                                <h4 class="text-lg font-bold text-[#0B2447] mb-3 funnel-display-bold">${rec.name}</h4>
+                                <p class="text-sm text-gray-600 mb-4 inter-normal leading-relaxed">${rec.description}</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="flex text-yellow-400">
+                                            ${Array(5).fill().map(() => `
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            `).join('')}
+                                        </div>
+                                        <span class="ml-2 text-sm font-semibold text-gray-700">${rec.rating}</span>
+                                    </div>
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">${rec.level}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                recommendationsHTML = `
+                    <div class="text-center py-12">
+                        <div class="bg-gray-100 rounded-xl p-8 max-w-md mx-auto">
+                            <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"></path>
+                            </svg>
+                            <h4 class="text-lg font-semibold text-gray-600 mb-2">No recommendations available</h4>
+                            <p class="text-sm text-gray-500">No specific recommendations found for ${branch} in ${course.toUpperCase()}. Please try different selections.</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            moreRecommendationsContent.innerHTML = recommendationsHTML;
+        }
+
+        // Add smooth scrolling for the Get Started button
+        document.querySelector(".hero-button").addEventListener("click", function () {
+            document.querySelector("section.h-screen").scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // Card switching functionality
+        const howItWorksCard = document.getElementById("howItWorksCard");
+        const futureScopeCard = document.getElementById("futureScopeCard");
+        const nextCardBtn = document.getElementById("nextCardBtn");
+        const prevCardBtn = document.getElementById("prevCardBtn");
+
+        let currentCard = "howItWorks";
+
+        function switchToFutureScope() {
+            if (currentCard === "howItWorks") {
+                // Add sliding animation classes
+                howItWorksCard.classList.add("sliding-left");
+                futureScopeCard.classList.remove("sliding-right");
+                
+                // Update card states
+                setTimeout(() => {
+                    howItWorksCard.classList.remove("active-card");
+                    howItWorksCard.classList.add("inactive-card");
+                    howItWorksCard.classList.remove("sliding-left");
+                    
+                    futureScopeCard.classList.remove("inactive-card");
+                    futureScopeCard.classList.add("active-card");
+                }, 300);
+                
+                currentCard = "futureScope";
+            }
+        }
+
+        function switchToHowItWorks() {
+            if (currentCard === "futureScope") {
+                // Add sliding animation classes
+                futureScopeCard.classList.add("sliding-right");
+                howItWorksCard.classList.remove("sliding-left");
+                
+                // Update card states
+                setTimeout(() => {
+                    futureScopeCard.classList.remove("active-card");
+                    futureScopeCard.classList.add("inactive-card");
+                    futureScopeCard.classList.remove("sliding-right");
+                    
+                    howItWorksCard.classList.remove("inactive-card");
+                    howItWorksCard.classList.add("active-card");
+                }, 300);
+                
+                currentCard = "howItWorks";
+            }
+        }
+
+        // Event listeners for card switching
+        nextCardBtn.addEventListener("click", switchToFutureScope);
+        prevCardBtn.addEventListener("click", switchToHowItWorks);
+
+        // Touch/swipe support for mobile devices
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function handleTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+
+        function handleTouchEnd(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0 && currentCard === "howItWorks") {
+                    // Swipe left - go to future scope
+                    switchToFutureScope();
+                } else if (diff < 0 && currentCard === "futureScope") {
+                    // Swipe right - go back to how it works
+                    switchToHowItWorks();
+                }
+            }
+        }
+
+        // Add touch event listeners to both cards
+        howItWorksCard.addEventListener("touchstart", handleTouchStart);
+        howItWorksCard.addEventListener("touchend", handleTouchEnd);
+        futureScopeCard.addEventListener("touchstart", handleTouchStart);
+        futureScopeCard.addEventListener("touchend", handleTouchEnd);
+    </script>
+</body>
+
+</html>
