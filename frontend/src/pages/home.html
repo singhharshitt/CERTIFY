@@ -19,6 +19,13 @@
         font-weight: 320;
         font-style: normal;
     }
+    .inter-medium{
+        font-family: "Inter", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 420;
+        font-style: normal;
+
+    }
 
     .inter-bold {
         font-family: "Inter", sans-serif;
@@ -237,7 +244,7 @@
                 <!-- LOGO -->
                 <div class="shrink-0">
                     <h2 class="text-xl md:text-3xl lg:text-4xl funnel-display-bold">
-                        CERTI<span class="text-red-500 space-grotesk-bold">FRY</span>
+                        CERTI<span class="text-red-500 space-grotesk-bold">FY</span>
                     </h2>
                 </div>
 
@@ -268,10 +275,17 @@
                 class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mt-10 md:mt-20 px-4 sm:px-6 max-w-screen-xl mx-auto hero-grid">
                 <div
                     class="w-full md:w-11/12 lg:w-4/5 p-4 md:p-10 mx-auto md:mx-3 lg:mx-[4.75rem] text-center md:text-left hero-text max-w-full">
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Learn,</h1>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Certify,</h1>
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">Elevate.</h1>
-                    <h2 class="text-sm sm:text-base lg:text-lg xl:text-lg my-2 funnel-display-bold max-w-2xl mx-auto md:mx-0">
+                    <h1
+                        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">
+                        Learn,</h1>
+                    <h1
+                        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">
+                        Certify,</h1>
+                    <h1
+                        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl my-2.5 plus-jakarta-sans-normal">
+                        Elevate.</h1>
+                    <h2
+                        class="text-sm sm:text-base lg:text-lg xl:text-lg my-2 funnel-display-bold max-w-2xl mx-auto md:mx-0">
                         CertiFry your career with
                         the right certifications...</h2>
                 </div>
@@ -307,9 +321,12 @@
     <!---->
     <section class="h-screen ">
         <div class="flex justify-center items-center w-full my-8 sm:my-12 md:my-20 title-section px-4">
-            <h2 class="plus-jakarta-sans-bold text-2xl sm:text-3xl md:text-4xl lg:text-6xl mt-5 text-[#2C2C54] text-center"><span
-                    class="p-1 sm:p-2">Your </span><span class="border-b-4 p-1 sm:p-2">Journey Starts</span><span class="p-1 sm:p-2">Here
-                    !</span> </h2>
+            <h2
+                class="plus-jakarta-sans-bold text-2xl sm:text-3xl md:text-4xl lg:text-6xl mt-5 text-[#2C2C54] text-center">
+                <span class="p-1 sm:p-2">Your </span><span class="border-b-4 p-1 sm:p-2">Journey Starts</span><span
+                    class="p-1 sm:p-2">Here
+                    !</span>
+            </h2>
         </div>
         <div class="mx-4 my-8 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-40 funnel-display-normal form-container">
             <form id="certificationForm"
@@ -423,30 +440,36 @@
     </section>
 
     <!-- Certificate Recommendations Section (Hidden by default) -->
-    <section id="certificateRecommendations" class="hidden relative min-h-screen bg-[#F9F8F8] overflow-x-hidden overflow-y-auto text-[#2C2C54]">
+    <section id="certificateRecommendations"
+        class="hidden relative min-h-screen bg-[#F9F8F8] overflow-x-hidden overflow-y-auto text-[#2C2C54]">
         <div class="absolute inset-x-0 top-0 h-30 bg-gradient-to-t from-transparent to-[#F9F8F8]"></div>
-        
+
         <div class="pt-16 sm:pt-20 md:pt-28 px-4">
             <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-8 plus-jakarta-sans-bold">
                 <span class="pb-[3px]">CERTIFICATE</span><span class="border-b-4"> RECOMMENDATIONS</span>
             </h2>
-            
+
             <!-- Navigation Arrows -->
             <div class="flex justify-between items-center max-w-7xl mx-auto mb-8">
-                <button id="prevRecommendations" class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 opacity-50 cursor-not-allowed" disabled>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <button id="prevRecommendations"
+                    class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 opacity-50 cursor-not-allowed"
+                    disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
-                
+
                 <div class="text-center">
                     <span id="currentPage" class="text-lg font-semibold text-[#0B2447]">1</span>
                     <span class="text-gray-500"> / </span>
                     <span id="totalPages" class="text-lg font-semibold text-[#0B2447]">1</span>
                 </div>
-                
-                <button id="nextRecommendations" class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                <button id="nextRecommendations"
+                    class="bg-[#0B2447] text-white p-3 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
@@ -459,133 +482,173 @@
                     <div class="certificate-page active-page transition-all duration-500 ease-in-out">
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             <!-- Certificate Card 1 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">AWS Solutions Architect</h3>
+                            <div
+                                class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">AWS Solutions
+                                        Architect</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Master cloud architecture with AWS. Learn to design scalable, secure applications using AWS services and best practices for enterprise solutions.
+                                        Master cloud architecture with AWS. Learn to design scalable, secure
+                                        applications using AWS services and best practices for enterprise solutions.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.8</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
+                                        <span
+                                            class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 2 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 100ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Google Cloud Professional</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 100ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Google Cloud
+                                        Professional</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Become a Google Cloud expert. Learn to deploy, monitor, and maintain applications on Google Cloud Platform with industry best practices.
+                                        Become a Google Cloud expert. Learn to deploy, monitor, and maintain
+                                        applications on Google Cloud Platform with industry best practices.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.6</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Intermediate</span>
+                                        <span
+                                            class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Intermediate</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 3 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 200ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Microsoft Azure Developer</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 200ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Microsoft
+                                        Azure Developer</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Develop cloud-native applications on Azure. Master Azure services for building scalable and secure applications with modern development practices.
+                                        Develop cloud-native applications on Azure. Master Azure services for building
+                                        scalable and secure applications with modern development practices.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.7</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
+                                        <span
+                                            class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Advanced</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 4 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 300ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Kubernetes Administrator</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 300ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Kubernetes
+                                        Administrator</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Master container orchestration with Kubernetes. Learn to deploy, manage, and scale containerized applications in production environments.
+                                        Master container orchestration with Kubernetes. Learn to deploy, manage, and
+                                        scale containerized applications in production environments.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.5</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full">Beginner</span>
+                                        <span
+                                            class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full">Beginner</span>
                                     </div>
                                 </div>
                             </div>
@@ -596,133 +659,173 @@
                     <div class="certificate-page transition-all duration-500 ease-in-out">
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             <!-- Certificate Card 5 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">DevOps Engineer</h3>
+                            <div
+                                class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">DevOps
+                                        Engineer</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Master CI/CD pipelines, infrastructure as code, and automation practices. Learn to streamline development and operations workflows.
+                                        Master CI/CD pipelines, infrastructure as code, and automation practices. Learn
+                                        to streamline development and operations workflows.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.9</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Special</span>
+                                        <span
+                                            class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Special</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 6 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 100ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Security Specialist</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 100ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Security
+                                        Specialist</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Enhance your security knowledge. Learn cloud security, compliance, and threat protection strategies for modern applications.
+                                        Enhance your security knowledge. Learn cloud security, compliance, and threat
+                                        protection strategies for modern applications.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.7</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Hot</span>
+                                        <span
+                                            class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">Hot</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 7 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 200ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Data Engineer</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 200ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Data Engineer
+                                    </h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Build data pipelines and analytics solutions. Master big data technologies and cloud data services for modern data architecture.
+                                        Build data pipelines and analytics solutions. Master big data technologies and
+                                        cloud data services for modern data architecture.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.6</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Trending</span>
+                                        <span
+                                            class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Trending</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Certificate Card 8 -->
-                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out" style="transition-delay: 300ms;">
-                                <div class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
-                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Machine Learning Engineer</h3>
+                            <div class="certificate-recommendation-card opacity-0 transform scale-95 transition-all duration-700 ease-out"
+                                style="transition-delay: 300ms;">
+                                <div
+                                    class="bg-[#F9F8F8] border-2 border-[#0B2447] shadow-[4px_4px_0px_0px_#0B2447] rounded-xl p-6 hover:shadow-[6px_6px_0px_0px_#0B2447] hover:scale-105 transition-all duration-300 h-full">
+                                    <h3 class="text-xl font-bold text-[#0B2447] mb-4 funnel-display-bold">Machine
+                                        Learning Engineer</h3>
                                     <p class="text-sm text-gray-600 mb-6 inter-normal leading-relaxed">
-                                        Design and deploy machine learning models. Learn ML pipelines, model optimization, and production deployment strategies.
+                                        Design and deploy machine learning models. Learn ML pipelines, model
+                                        optimization, and production deployment strategies.
                                     </p>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex text-yellow-400">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
-                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                    <path
+                                                        d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
                                                 </svg>
                                             </div>
                                             <span class="ml-2 text-sm font-semibold text-gray-700">4.8</span>
                                         </div>
-                                        <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full">Advanced</span>
+                                        <span
+                                            class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full">Advanced</span>
                                     </div>
                                 </div>
                             </div>
@@ -736,7 +839,7 @@
                 <h3 class="text-2xl md:text-3xl font-bold text-[#0B2447] text-center mb-8 funnel-display-bold">
                     More Recommendations
                 </h3>
-                
+
                 <div id="moreRecommendationsContent">
                     <!-- Dynamic content will be populated based on user's selection -->
                 </div>
@@ -750,91 +853,122 @@
         class="relative min-h-screen bg-[url('../src/assets/bg1.png')] bg-cover bg-center overflow-x-hidden overflow-y-auto text-[#2C2C54]">
         <div class="absolute inset-x-0 top-0 h-30 bg-gradient-to-t from-transparent to-[#F9F8F8]"></div>
         <div class="mt-16 sm:mt-20 md:mt-28 px-4">
-            <h1 class="flex justify-center items-center w-full plus-jakarta-sans-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center"><span
-                    class="pb-[3px]">AB</span><span class="border-b-4 ">OUT US</span></h1>
+            <h1
+                class="flex justify-center items-center w-full plus-jakarta-sans-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-center">
+                <span class="pb-[3px]">AB</span><span class="border-b-4 ">OUT US</span>
+            </h1>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <!-- Left Text Section -->
-            <div class="px-4 lg:px-8 py-6 lg:py-8 inter-normal space-y-6">
-                <p class="leading-relaxed text-justify">
-                    At CertiFry, we know how overwhelming it can be to choose the right certification in today's crowded
-                    digital world. With thousands of online courses available, learners often struggle to figure out
-                    which certifications truly add value to their career. That's where we step in.
+            <div class="px-4 lg:px-8 py-10 lg:py-8 inter-bold space-y-6  mt-10">
+                <p class="inter-normal ml-0 md:ml-10 text-base sm:text-lg lg:text-2xl xl:text-2xl mb-8 md:mb-12">
+                    At CertiFy, we simplify the overwhelming process of choosing the right certification by acting as
+                    your personal guide. With thousands of courses available online, we analyze credibility, industry
+                    recognition, and learner outcomes to recommend only the certifications that truly add value to your
+                    career. Whether you’re a student, professional, or career switcher, CertiFy helps you learn
+                    smarter → not harder → by connecting you with trusted certifications that boost your skills, confidence,
+                    and opportunities.
                 </p>
 
-                <p class="leading-relaxed text-justify">
-                    We're not just another learning platform-we're your personal certification guide. Our mission is
-                    simple: to help you discover the perfect certification from the most trusted websites and
-                    institutions worldwide, tailored to your career goals and interests.
-                    By analyzing course credibility, industry recognition, and learner outcomes, we ensure that every
-                    recommendation we make has the power to boost your skills, confidence, and career opportunities.
-                </p>
 
-                <p class="leading-relaxed text-justify">
-                    Whether you're a student aiming to future-proof your career, a working professional looking to
-                    upskill, or someone exploring a completely new field, CertiFry helps you find the certification that
-                    truly matters, so you can learn smarter, not harder.
-                    Because at the end of the day, it's not just about learning; it's about getting the right
-                    certifications that move you forward.
-                </p>
             </div>
 
             <!-- Right Image Section -->
-            <div class="px-4 lg:px-8 py-6 lg:py-8 flex justify-center lg:justify-start">
+            <div class="px-4 lg:px-8 py-6 lg:py-9 flex justify-center lg:justify-start">
                 <div class="relative w-full max-w-lg lg:max-w-lg">
                     <!-- How it Works Card -->
-                    <div id="howItWorksCard" class="relative border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none overflow-hidden w-full card active-card">
+                    <div id="howItWorksCard"
+                        class="relative border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none overflow-hidden w-full card active-card">
                         <!-- Animated Gradient Background -->
                         <div class="wave absolute"></div>
                         <div class="wave absolute"></div>
                         <div class="wave absolute"></div>
 
                         <!-- Card Content -->
-                        <h2 class="text-3xl lg:text-5xl w-full flex justify-center mt-6 lg:mt-10 funnel-display-bold relative z-10">How Works?
+                        <h2
+                            class="text-3xl lg:text-5xl w-full flex justify-center mt-6 lg:mt-10 funnel-display-bold relative z-10">
+                            How It Works?
                         </h2>
-                       
-                        <div class="flex justify-center items-center relative z-10 mt-8 lg:mt-15">
-                            <img src="../assets/howflow2.png" alt="How CertiFry Works" class="w-full h-auto max-w-xs lg:max-w-none">
+
+                        <div class="flex justify-center items-center relative z-10 mt-12 mb-4">
+                            <img src="../assets/howflow2.png" alt="How CertiFry Works"
+                                class="w-full h-auto max-w-md lg:max-w-none ">
                         </div>
-                         <div class="flex flex-wrap justify-center gap-2 lg:gap-3 funnel-display-extrabold mb-6 lg:mb-8 mt-4">
-                            <h3 class="text-xs lg:text-[14px] w-[100px] ml-10">Choose Your Goal</h3>
-                            <h3 class="text-xs lg:text-[14px] w-[100px] ">Get Personalized Suggestions</h3>
-                            <h3 class="text-xs lg:text-[14px] w-[100px]">Compare & Select</h3>
-                            <h3 class="text-xs lg:text-[14px] w-[100px] pr-8">Start Learning</h3>
+                        <!-- One-line "How It Works" flow -->
+                        <div
+                            class="w-full bg-[#F9F8F8]   px-4 py-3 flex items-center justify-center gap-3 md:gap-5 text-[#0B2447] mb-2">
+                            <span class="text-sm md:text-base font-semibold">Choose your goal</span>
+
+                            <span class="text-xl md:text-2xl leading-none">→</span>
+
+                            <span class="text-sm md:text-base font-semibold">Get personalized suggestions</span>
+
+                            <span class="text-xl md:text-2xl leading-none">→</span>
+
+                            <span class="text-sm md:text-base font-semibold">Compare &amp; select</span>
+
+                            <span class="text-xl md:text-2xl leading-none">→</span>
+
+                            <span class="text-sm md:text-base font-semibold">Start learning</span>
                         </div>
 
+
                         <!-- Right Arrow -->
-                        <button id="nextCardBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        <button id="nextCardBtn"
+                            class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
                             </svg>
                         </button>
                     </div>
 
                     <!-- Future Scope Card -->
-                    <div id="futureScopeCard" class="absolute inset-0 border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none overflow-hidden w-full card inactive-card">
+                    <div id="futureScopeCard"
+                        class="absolute overflow-hidden card active-card inset-0 border-x-2 border-[#0B2447] rounded-xl bg-[#F9F8F8] p-5 shadow-[7px_7px_0px_0px_#0B2447] transition-all duration-500 hover:shadow-none w-full card inactive-card">
+
                         <!-- Animated Gradient Background -->
                         <div class="wave absolute"></div>
                         <div class="wave absolute"></div>
                         <div class="wave absolute"></div>
 
                         <!-- Card Content -->
-                        <h2 class="text-3xl lg:text-5xl w-full flex justify-center mt-6 lg:mt-10 funnel-display-bold relative z-10 text-center">
-                            <span class="block">Future</span>
-                            <span class="block">Scope</span>
+                        <h2
+                            class="text-3xl lg:text-5xl w-full flex justify-center mt-4 funnel-display-bold relative z-10 text-center">
+                            <span class="block">Why Unique?</span>
                         </h2>
-                       
-                        <div class="flex justify-center items-center relative z-10 mt-8 lg:mt-15">
-                            <img src="../assets/placeholder-future-scope.png" alt="Future Scope" class="w-full h-auto max-w-xs lg:max-w-none opacity-50">
+
+                        <div class="flex justify-center items-center relative z-10 mb-1">
+                            <img src="../assets/unique2.png" alt="How CertiFry Works"
+                                class="w-auto h-auto max-w-[300px] lg:max-w-[380px] p-3">
                         </div>
 
+                        <!-- One-line "Why Unique" flow -->
+                        <div class="w-full px-4 py-3 flex items-center justify-center gap-3 md:gap-5 text-[#0B2447]">
+                            <span class="text-sm md:text-base font-semibold">Minimal design</span>
+
+                            <span class="text-xl md:text-2xl leading-none">→</span>
+
+                            <span class="text-sm md:text-base font-semibold">Smart comparison</span>
+
+                            <span class="text-xl md:text-2xl leading-none">→</span>
+
+                            <span class="text-sm md:text-base font-semibold">Right decision</span>
+                        </div>
+
+
                         <!-- Left Arrow -->
-                        <button id="prevCardBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        <button id="prevCardBtn"
+                            class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-[#0B2447] text-white p-2 rounded-full shadow-lg hover:bg-[#19376D] transition-all duration-300 z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
                             </svg>
                         </button>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -846,22 +980,25 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 px-4 lg:px-8 max-w-7xl mx-auto">
             <div class="flex flex-col items-center md:items-start">
                 <div class="flex gap-4 lg:gap-5 mb-6 lg:mb-8">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                        class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
                         <path
                             d="M237.9 461.4C237.9 463.4 235.6 465 232.7 465C229.4 465.3 227.1 463.7 227.1 461.4C227.1 459.4 229.4 457.8 232.3 457.8C235.3 457.5 237.9 459.1 237.9 461.4zM206.8 456.9C206.1 458.9 208.1 461.2 211.1 461.8C213.7 462.8 216.7 461.8 217.3 459.8C217.9 457.8 216 455.5 213 454.6C210.4 453.9 207.5 454.9 206.8 456.9zM251 455.2C248.1 455.9 246.1 457.8 246.4 460.1C246.7 462.1 249.3 463.4 252.3 462.7C255.2 462 257.2 460.1 256.9 458.1C256.6 456.2 253.9 454.9 251 455.2zM316.8 72C178.1 72 72 177.3 72 316C72 426.9 141.8 521.8 241.5 555.2C254.3 557.5 258.8 549.6 258.8 543.1C258.8 536.9 258.5 502.7 258.5 481.7C258.5 481.7 188.5 496.7 173.8 451.9C173.8 451.9 162.4 422.8 146 415.3C146 415.3 123.1 399.6 147.6 399.9C147.6 399.9 172.5 401.9 186.2 425.7C208.1 464.3 244.8 453.2 259.1 446.6C261.4 430.6 267.9 419.5 275.1 412.9C219.2 406.7 162.8 398.6 162.8 302.4C162.8 274.9 170.4 261.1 186.4 243.5C183.8 237 175.3 210.2 189 175.6C209.9 169.1 258 202.6 258 202.6C278 197 299.5 194.1 320.8 194.1C342.1 194.1 363.6 197 383.6 202.6C383.6 202.6 431.7 169 452.6 175.6C466.3 210.3 457.8 237 455.2 243.5C471.2 261.2 481 275 481 302.4C481 398.9 422.1 406.6 366.2 412.9C375.4 420.8 383.2 435.8 383.2 459.3C383.2 493 382.9 534.7 382.9 542.9C382.9 549.4 387.5 557.3 400.2 555C500.2 521.8 568 426.9 568 316C568 177.3 455.5 72 316.8 72zM169.2 416.9C167.9 417.9 168.2 420.2 169.9 422.1C171.5 423.7 173.8 424.4 175.1 423.1C176.4 422.1 176.1 419.8 174.4 417.9C172.8 416.3 170.5 415.6 169.2 416.9zM158.4 408.8C157.7 410.1 158.7 411.7 160.7 412.7C162.3 413.7 164.3 413.4 165 412C165.7 410.7 164.7 409.1 162.7 408.1C160.7 407.5 159.1 407.8 158.4 408.8zM190.8 444.4C189.2 445.7 189.8 448.7 192.1 450.6C194.4 452.9 197.3 453.2 198.6 451.6C199.9 450.3 199.3 447.3 197.3 445.4C195.1 443.1 192.1 442.8 190.8 444.4zM179.4 429.7C177.8 430.7 177.8 433.3 179.4 435.6C181 437.9 183.7 438.9 185 437.9C186.6 436.6 186.6 434 185 431.7C183.6 429.4 181 428.4 179.4 429.7z" />
                     </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                        class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
                         <path
                             d="M453.2 112L523.8 112L369.6 288.2L551 528L409 528L297.7 382.6L170.5 528L99.8 528L264.7 339.5L90.8 112L236.4 112L336.9 244.9L453.2 112zM428.4 485.8L467.5 485.8L215.1 152L173.1 152L428.4 485.8z" />
                     </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                        class="h-8 w-8 lg:h-[36px] lg:w-[36px]">
                         <path
                             d="M512 96L127.9 96C110.3 96 96 110.5 96 128.3L96 511.7C96 529.5 110.3 544 127.9 544L512 544C529.6 544 544 529.5 544 511.7L544 128.3C544 110.5 529.6 96 512 96zM231.4 480L165 480L165 266.2L231.5 266.2L231.5 480L231.4 480zM198.2 160C219.5 160 236.7 177.2 236.7 198.5C236.7 219.8 219.5 237 198.2 237C176.9 237 159.7 219.8 159.7 198.5C159.7 177.2 176.9 160 198.2 160zM480.3 480L413.9 480L413.9 376C413.9 351.2 413.4 319.3 379.4 319.3C344.8 319.3 339.5 346.3 339.5 374.2L339.5 480L273.1 480L273.1 266.2L336.8 266.2L336.8 295.4L337.7 295.4C346.6 278.6 368.3 260.9 400.6 260.9C467.8 260.9 480.3 305.2 480.3 362.8L480.3 480z" />
                     </svg>
                 </div>
                 <div class="text-center md:text-left">
                     <h2 class="text-4xl lg:text-6xl funnel-display-extrabold"> CERTI<span
-                            class="text-red-500 space-grotesk-extrabold">FRY</span></h2>
+                            class="text-red-500 space-grotesk-extrabold">FY</span></h2>
                 </div>
 
             </div>
@@ -870,7 +1007,8 @@
                     <form class="flex flex-col sm:flex-row gap-4 lg:gap-8 mb-6">
                         <input type="email" class="flex-1 border-2 border-gray-400 rounded-xl p-3 lg:p-4 pl-2.5"
                             placeholder="Enter Your Mail">
-                        <button type="submit" class="rounded-full bg-black text-[#F9F8F8] px-6 py-3 lg:p-4 text-sm whitespace-nowrap">SUBSCRIBE
+                        <button type="submit"
+                            class="rounded-full bg-black text-[#F9F8F8] px-6 py-3 lg:p-4 text-sm whitespace-nowrap">SUBSCRIBE
                             ME</button>
                     </form>
                     <div class="flex flex-wrap justify-center md:justify-end gap-4 lg:gap-8">
@@ -1165,11 +1303,11 @@
             // Show certificate recommendations section
             const certificateRecommendations = document.getElementById("certificateRecommendations");
             certificateRecommendations.classList.remove("hidden");
-            
+
             // Animate certificate cards with staggered delay
             setTimeout(() => {
                 const certificateCards = document.querySelectorAll('.certificate-recommendation-card');
-                
+
                 certificateCards.forEach((card, index) => {
                     setTimeout(() => {
                         card.classList.remove('opacity-0', 'scale-95');
@@ -1216,7 +1354,7 @@
                 // Moving forward
                 currentPage.classList.add('sliding-left');
                 targetPage.classList.remove('sliding-right');
-                
+
                 setTimeout(() => {
                     currentPage.classList.remove('active-page', 'sliding-left');
                     targetPage.classList.add('active-page');
@@ -1225,7 +1363,7 @@
                 // Moving backward
                 currentPage.classList.add('sliding-right');
                 targetPage.classList.remove('sliding-left');
-                
+
                 setTimeout(() => {
                     currentPage.classList.remove('active-page', 'sliding-right');
                     targetPage.classList.add('active-page');
@@ -1234,17 +1372,17 @@
 
             currentPageIndex = pageIndex;
             currentPageSpan.textContent = pageIndex + 1;
-            
+
             // Update button states
             prevBtn.disabled = pageIndex === 0;
             nextBtn.disabled = pageIndex === totalPages - 1;
-            
+
             if (pageIndex === 0) {
                 prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
             } else {
                 prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
-            
+
             if (pageIndex === totalPages - 1) {
                 nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
             } else {
@@ -1253,13 +1391,13 @@
         }
 
         // Event listeners for navigation
-        prevBtn.addEventListener("click", function() {
+        prevBtn.addEventListener("click", function () {
             if (currentPageIndex > 0) {
                 showPage(currentPageIndex - 1);
             }
         });
 
-        nextBtn.addEventListener("click", function() {
+        nextBtn.addEventListener("click", function () {
             if (currentPageIndex < totalPages - 1) {
                 showPage(currentPageIndex + 1);
             }
@@ -1268,7 +1406,7 @@
         // Function to populate more recommendations based on user selection
         function populateMoreRecommendations(course, branch) {
             const moreRecommendationsContent = document.getElementById("moreRecommendationsContent");
-            
+
             // Sample recommendations based on course/branch
             const recommendations = {
                 "btech": {
@@ -1295,7 +1433,7 @@
             };
 
             let recommendationsHTML = '';
-            
+
             if (recommendations[course] && recommendations[course][branch]) {
                 const branchRecommendations = recommendations[course][branch];
                 recommendationsHTML = `
@@ -1334,7 +1472,7 @@
                     </div>
                 `;
             }
-            
+
             moreRecommendationsContent.innerHTML = recommendationsHTML;
         }
 
@@ -1358,17 +1496,17 @@
                 // Add sliding animation classes
                 howItWorksCard.classList.add("sliding-left");
                 futureScopeCard.classList.remove("sliding-right");
-                
+
                 // Update card states
                 setTimeout(() => {
                     howItWorksCard.classList.remove("active-card");
                     howItWorksCard.classList.add("inactive-card");
                     howItWorksCard.classList.remove("sliding-left");
-                    
+
                     futureScopeCard.classList.remove("inactive-card");
                     futureScopeCard.classList.add("active-card");
                 }, 300);
-                
+
                 currentCard = "futureScope";
             }
         }
@@ -1378,17 +1516,17 @@
                 // Add sliding animation classes
                 futureScopeCard.classList.add("sliding-right");
                 howItWorksCard.classList.remove("sliding-left");
-                
+
                 // Update card states
                 setTimeout(() => {
                     futureScopeCard.classList.remove("active-card");
                     futureScopeCard.classList.add("inactive-card");
                     futureScopeCard.classList.remove("sliding-right");
-                    
+
                     howItWorksCard.classList.remove("inactive-card");
                     howItWorksCard.classList.add("active-card");
                 }, 300);
-                
+
                 currentCard = "howItWorks";
             }
         }
@@ -1413,7 +1551,7 @@
         function handleSwipe() {
             const swipeThreshold = 50;
             const diff = touchStartX - touchEndX;
-            
+
             if (Math.abs(diff) > swipeThreshold) {
                 if (diff > 0 && currentCard === "howItWorks") {
                     // Swipe left - go to future scope
